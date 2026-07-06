@@ -1,15 +1,17 @@
-# 🎭 Random Joke Generator
+# 🎭 Random Joke Generator with Video Creation
 
-A simple and fun **Random Joke Generator** that fetches jokes from the **JokeAPI**. This project includes both a CLI tool and an Express.js API server.
+A complete **Random Joke Generator** that fetches jokes from **JokeAPI** and converts them into **short videos** for social media reels (Instagram Reels, TikTok, YouTube Shorts).
 
 ## ✨ Features
 
-- ✨ Fetch random jokes from multiple categories
-- 🎭 Support for different joke types (single-part and two-part)
-- 🚀 RESTful API endpoints
-- 📝 Easy-to-use CLI interface
-- ⚡ Built with Node.js and Express
-- 🛡️ Error handling and validation
+- 🎭 Fetch random jokes from multiple categories
+- 🎬 **Generate short videos from jokes** (NEW!)
+- 📱 Perfect for Instagram Reels, TikTok, YouTube Shorts
+- 🎨 Beautiful text overlays with emojis
+- 🌈 Gradient backgrounds and styling
+- 🔄 Batch video generation
+- 📡 RESTful API endpoints
+- 💻 Easy-to-use CLI interface
 
 ## 🏷️ Supported Categories
 
@@ -18,6 +20,16 @@ A simple and fun **Random Joke Generator** that fetches jokes from the **JokeAPI
 - `Programming` - Programming/Developer jokes
 - `Knock-Knock` - Knock-knock jokes
 - `Dark` - Dark humor jokes
+
+## 📦 Prerequisites
+
+Before installation, you need:
+
+1. **Node.js** (v14+) - Download from https://nodejs.org/
+2. **FFmpeg** - For video generation
+   - **Windows**: Download from https://ffmpeg.org/download.html
+   - **Mac**: `brew install ffmpeg`
+   - **Linux**: `sudo apt-get install ffmpeg`
 
 ## 📋 Installation
 
@@ -34,55 +46,48 @@ npm install
 
 ## 🚀 Usage
 
-### CLI Mode
+### Option 1: Generate Videos via CLI
 
-Run the CLI joke generator:
 ```bash
-npm start
+npm run generate-video
 ```
 
-Output example:
-```
-🎉 Welcome to the Joke Generator!
+This will:
+- Fetch 3 programming jokes
+- Create a beautiful video for each joke
+- Save videos in the `./videos` folder
 
---- Single Random Joke ---
-😂 Why do programmers prefer dark mode? Because light attracts bugs!
+### Option 2: Use the API Server
 
---- Multiple Programming Jokes ---
-Joke 1:
-🎭 Setup: Why did the developer go broke?
-😂 Delivery: Because he lost his cache!
-```
-
-### API Server Mode
-
-Start the Express.js server:
+Start the server:
 ```bash
 npm run server
 ```
 
-The API will be available at `http://localhost:3000`
+Then use these endpoints:
 
-#### API Endpoints
-
-**1. Get a single random joke**
+#### Generate a single video
 ```bash
-curl "http://localhost:3000/api/joke?category=Programming"
+curl "http://localhost:3000/api/generate-video?category=Programming"
 ```
 
 Response:
 ```json
 {
   "success": true,
-  "joke": "Why did the programmer quit his job? Because he didn't get arrays.",
-  "type": "single",
-  "category": "Programming"
+  "videoUrl": "/videos/joke_1625097600000.mp4",
+  "message": "Video generated successfully!"
 }
 ```
 
-**2. Get multiple jokes**
+#### Generate multiple videos
 ```bash
-curl "http://localhost:3000/api/jokes?count=3&category=General"
+curl "http://localhost:3000/api/generate-videos?count=5&category=General"
+```
+
+#### List all videos
+```bash
+curl "http://localhost:3000/api/videos"
 ```
 
 Response:
@@ -90,83 +95,115 @@ Response:
 {
   "success": true,
   "count": 3,
-  "jokes": [
-    {
-      "joke": "Why don't scientists trust atoms? Because they make up everything!",
-      "type": "single",
-      "category": "General"
-    }
+  "videos": [
+    "/videos/joke_programming_1.mp4",
+    "/videos/joke_programming_2.mp4",
+    "/videos/joke_programming_3.mp4"
   ]
 }
 ```
 
-**3. Get valid categories**
-```bash
-curl "http://localhost:3000/api/categories"
-```
+### Option 3: Get Jokes Only (No Video)
 
-Response:
-```json
-{
-  "success": true,
-  "categories": ["Any", "General", "Programming", "Knock-Knock", "Dark"]
-}
-```
-
-**4. Health check**
 ```bash
-curl "http://localhost:3000/health"
+curl "http://localhost:3000/api/joke?category=Programming"
 ```
 
 ## 📁 Project Structure
 
 ```
 joke-generator/
-├── index.js              # CLI entry point
-├── jokeGenerator.js      # Core JokeGenerator class
-├── app.js                # Express.js API server
-├── package.json          # Node.js dependencies
-└── README.md             # This file
+├── index.js                 # CLI joke generator
+├── jokeGenerator.js         # Core JokeGenerator class
+├── videoGenerator.js        # Video generation class (NEW!)
+├── generateVideos.js        # Standalone video generator
+├── app.js                   # Express.js API server
+├── package.json             # Dependencies
+├── videos/                  # Generated videos (created automatically)
+├── frames/                  # Temporary frame images (created automatically)
+└── README.md                # This file
 ```
+
+## 📱 Video Specifications
+
+- **Resolution**: 1080x1920 (Portrait - Perfect for Reels)
+- **Duration**: 5 seconds per joke
+- **Format**: MP4 (Compatible with all platforms)
+- **Styling**: Dark background with gradient overlay
+- **Font**: Bold Arial with high contrast
+- **Emoji**: 😂 for fun appeal
+
+## 🎨 Customization
+
+Edit `videoGenerator.js` to customize:
+
+```javascript
+// Change background color
+const bgColor = '#000000'; // Black
+
+// Change text color
+const textColor = '#FFFFFF'; // White
+
+// Change font size
+const fontSize = 'bold 80px Arial';
+
+// Change video duration
+const duration = 5; // seconds
+```
+
+## 📤 Upload to Social Media
+
+**Videos are in the `./videos` folder**
+
+1. **Instagram Reels**:
+   - Upload MP4 files directly
+   - Use hashtags: #jokes #comedy #programming
+
+2. **TikTok**:
+   - Upload MP4 files
+   - Add captions and music
+   - Hashtags: #jokes #funny #reels
+
+3. **YouTube Shorts**:
+   - Upload videos (15-60 seconds)
+   - Add descriptions with timestamps
 
 ## 🔧 Dependencies
 
-- **axios** - HTTP client for API requests
+- **axios** - HTTP requests
 - **express** - Web framework
-- **nodemon** - Development tool for auto-reloading
+- **fluent-ffmpeg** - Video creation
+- **canvas** - Image generation
+- **nodemon** - Development tool
+
+## 🐛 Troubleshooting
+
+**FFmpeg not found error:**
+```bash
+# Windows (using Chocolatey)
+choco install ffmpeg
+
+# Mac
+brew install ffmpeg
+
+# Linux
+sudo apt-get install ffmpeg
+```
+
+**Canvas installation error:**
+```bash
+# Make sure you have build tools
+npm install --build-from-source
+```
 
 ## 📚 JokeAPI Documentation
 
-This project uses the free [JokeAPI](https://jokeapi.dev/). Check their documentation for more details on available endpoints and categories.
+Learn more at: https://jokeapi.dev/
 
-## 💡 Examples
+## 📝 License
 
-### Using as a Module
-
-```javascript
-const JokeGenerator = require('./jokeGenerator');
-
-const jokeGen = new JokeGenerator();
-
-// Get a single joke
-const result = await jokeGen.getJoke('Programming');
-if (result.success) {
-  console.log(jokeGen.formatJoke(result.data));
-}
-
-// Get multiple jokes
-const jokes = await jokeGen.getMultipleJokes(5, 'General');
-jokes.forEach(joke => console.log(jokeGen.formatJoke(joke)));
-```
-
-## 🤝 Contributing
-
-Feel free to fork this project and submit pull requests with improvements!
-
-## 📄 License
-
-MIT License - feel free to use this project for personal or commercial purposes.
+MIT License - Free to use for personal and commercial projects
 
 ## 🎉 Have Fun!
 
-Enjoy the jokes! If you find a funny one, share it with your friends!
+Create hilarious reels and share them with your audience! 🚀
